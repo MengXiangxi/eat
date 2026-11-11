@@ -137,12 +137,6 @@ def index():
 def common_css():
     return send_from_directory('.', 'common.css')
 
-
-@app.route('/stats')
-def stats():
-    return send_from_directory('.', 'stats.html')
-
-
 @app.route('/api/stats')
 def api_stats():
     with get_conn() as conn:

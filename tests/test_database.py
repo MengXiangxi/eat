@@ -422,5 +422,8 @@ class DatabaseTestCase(unittest.TestCase):
             self.assertEqual(next(v['weight'] for v in pub_vendors_mon if v['id'] == k_id), 100)
 
 
+    def test_legacy_stats_page_removed(self):
+        self.assertEqual(self.public.get('/stats').status_code, 404)
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)
